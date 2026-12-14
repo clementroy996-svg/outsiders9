@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OUTSIDERS 9 | Esports Tournaments</title>
+<style>
+:root{
+  --bg:#07060d; --bg2:#0e0c1a; --card:#12102200; --panel:#120f22;
+  --line:#2a2250; --txt:#e9e6ff; --mut:#8f88b8;
+  --cyan:#00f0ff; --pink:#ff2bd6; --lime:#9dff00; --vio:#7b5cff; --red:#ff3860;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1200px 600px at 80% -10%,#2a0f5a55,transparent),radial-gradient(900px 500px at -10% 20%,#00f0ff18,transparent),var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,Roboto,sans-serif;line-height:1.5;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:auto;padding:0 18px}
+.glow-t{background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* NAV */
+header{position:sticky;top:0;z-index:50;background:#07060dcc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{font-weight:900;letter-spacing:3px;font-size:22px;text-shadow:0 0 14px var(--cyan)}
+.logo span{color:var(--pink);text-shadow:0 0 14px var(--pink)}
+nav ul{display:flex;gap:22px;list-style:none;font-size:14px;color:var(--mut)}
+nav a:hover{color:var(--cyan)}
+.btn{display:inline-block;border:0;cursor:pointer;font-weight:700;font-size:14px;padding:11px 20px;border-radius:10px;color:#05030c;background:linear-gradient(90deg,var(--cyan),var(--vio));box-shadow:0 0 18px #00f0ff55;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 28px #00f0ffaa}
+.btn.pink{background:linear-gradient(90deg,var(--pink),var(--vio));box-shadow:0 0 18px #ff2bd655;color:#fff}
+.btn.ghost{background:transparent;color:var(--cyan);border:1px solid var(--cyan);box-shadow:none}
+.wallet-pill{font-size:13px;border:1px solid var(--line);padding:8px 12px;border-radius:999px;color:var(--lime)}
+@media(max-width:820px){nav ul{display:none}}
+/* HERO */
+.hero{padding:70px 0 40px;text-align:center}
+.hero h1{font-size:clamp(38px,7vw,78px);font-weight:900;letter-spacing:2px;line-height:1.05}
+.hero p{color:var(--mut);max-width:620px;margin:16px auto 26px;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:26px;color:var(--cyan);text-shadow:0 0 12px #00f0ff66}
+.stat small{color:var(--mut)}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+/* SECTIONS */
+section{padding:46px 0}
+h2.title{font-size:28px;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:22px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.tab{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--mut);cursor:pointer;font-weight:600;font-size:14px}
+.tab.on{color:#05030c;background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 16px #00f0ff77}
+/* CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.t-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.25s;position:relative}
+.t-card:hover{transform:translateY(-5px);border-color:var(--pink);box-shadow:0 0 28px #ff2bd633}
+.thumb{height:150px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.thumb img{max-height:96px;max-width:70%;object-fit:contain;position:relative;z-index:2;filter:drop-shadow(0 0 12px #000)}
+.thumb .fallback{font-weight:900;letter-spacing:3px;font-size:22px;position:relative;z-index:2;text-align:center;text-shadow:0 0 14px currentColor}
+.thumb::before{content:"";position:absolute;inset:0;background:var(--g);opacity:.9}
+.thumb::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#00000022 3px 4px)}
+.badge{position:absolute;top:10px;left:10px;z-index:3;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:#000a;border:1px solid var(--lime);color:var(--lime)}
+.badge.live{border-color:var(--red);color:var(--red)}
+.t-body{padding:16px}
+.t-body h3{font-size:18px;margin-bottom:4px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{font-size:12px;padding:4px 10px;border-radius:8px;background:#1b1637;color:var(--mut);border:1px solid var(--line)}
+.chip.ban{color:var(--red);border-color:#ff386055}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.price b{font-size:20px;color:var(--lime)} .price small{display:block;color:var(--mut);font-size:11px}
+.bar{height:6px;background:#1b1637;border-radius:99px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--pink))}
+/* GAME RULE PANELS */
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.g-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.g-card h3{margin-bottom:10px}
+.g-card ul{list-style:none;margin:8px 0}
+.g-card li{padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px;color:var(--mut)}
+.g-card li::before{content:"▸ ";color:var(--cyan)}
+.ban-box{margin-top:12px;padding:10px 12px;border:1px solid #ff386077;border-radius:10px;color:var(--red);font-size:13px;background:#ff38601a}
+/* PANELS */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+label{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px;text-transform:uppercase;letter-spacing:1px}
+input,select{width:100%;padding:11px 12px;background:#0a0818;border:1px solid var(--line);border-radius:10px;color:var(--txt);font-size:14px;outline:none}
+input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 12px #00f0ff44}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.log{background:#05040b;border:1px solid var(--line);border-radius:12px;padding:14px;font-family:Consolas,monospace;font-size:13px;min-height:150px;max-height:300px;overflow:auto;color:#9dffcb}
+.log .w{color:#ffb347}.log .e{color:var(--red)}.log .g{color:var(--cyan)}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+.analyzer-row{display:grid;grid-template-columns:1.3fr .7fr .7fr auto;gap:8px;align-items:end;margin-bottom:6px}
+.analyzer-row label{margin:6px 0 3px}
+.chk{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--red);padding-bottom:10px;white-space:nowrap}
+.chk input{width:auto}
+@media(max-width:600px){.analyzer-row{grid-template-columns:1fr 1fr}}
+/* MODAL */
+.modal{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:100;padding:16px;overflow:auto}
+.modal.open{display:flex}
+.m-box{background:var(--bg2);border:1px solid var(--cyan);border-radius:18px;width:100%;max-width:480px;padding:24px;box-shadow:0 0 40px #00f0ff44;position:relative;margin:auto}
+.x{position:absolute;right:14px;top:10px;background:none;border:0;color:var(--mut);font-size:26px;cursor:pointer}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.pm{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;cursor:pointer;font-weight:700;font-size:13px;background:#0a0818;transition:.2s}
+.pm small{display:block;font-weight:400;color:var(--mut);font-size:11px}
+.pm.on{border-color:var(--lime);box-shadow:0 0 14px #9dff0055;color:var(--lime)}
+.summary{margin-top:14px;padding:12px;border-radius:10px;background:#0a0818;border:1px dashed var(--line);font-size:13px;color:var(--mut)}
+.summary b{color:var(--txt)}
+.err{color:var(--red);font-size:13px;margin-top:8px;min-height:18px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:#0a0818;border:1px solid var(--lime);color:var(--lime);padding:12px 20px;border-radius:12px;z-index:200;transition:.4s;max-width:90%}
+.toast.show{transform:translateX(-50%) translateY(0)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
+.warn{border:1px solid #ffb34766;background:#ffb3471a;color:#ffcf8a;padding:12px 14px;border-radius:12px;font-size:13px;margin-bottom:18px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">OUT<span>SIDERS</span> 9</a>
+    <nav><ul>
+      <li><a href="#tournaments">Tournaments</a></li>
+      <li><a href="#games">Games &amp; Rules</a></li>
+      <li><a href="#analyzer">AI Match Analyzer</a></li>
+      <li><a href="#vault">Prize Vault</a></li>
+      <li><a href="#leaders">Leaderboard</a></li>
+    </ul></nav>
+    <div style="display:flex;gap:10px;align-items:center">
+      <span class="wallet-pill" id="vaultPill">Vault: KES 0</span>
+      <a href="#tournaments" class="btn pink">Join Now</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+  <div class="hero">
+    <h1><span class="glow-t">OUTSIDERS 9</span><br>ESPORTS ARENA</h1>
+    <p>Pay your entry, drop into the lobby, win cash. Blood Strike, CODM &amp; PUBG tournaments with automatic AI match analysis and prize payouts.</p>
+    <a class="btn" href="#tournaments">Browse Tournaments</a>
+    <a class="btn ghost" href="#analyzer" style="margin-left:8px">See AI Payouts</a>
+    <div class="stats">
+      <div class="stat"><b id="s1">0</b><small>Players registered</small></div>
+      <div class="stat"><b id="s2">KES 0</b><small>Prize money held</small></div>
+      <div class="stat"><b id="s3">0</b><small>Payouts sent</small></div>
+      <div class="stat"><b>KES 100</b><small>Minimum entry</small></div>
+    </div>
+  </div>
+</div>
+
+<section id="tournaments"><div class="wrap">
+  <h2 class="title">Live &amp; Upcoming <span class="glow-t">Tournaments</span></h2>
+  <p class="sub">Entry fee starts at KES 100. Prize pool = 90% of all entries, 10% platform fee.</p>
+  <div class="tabs" id="tabs">
+    <div class="tab on" data-f="all">All</div>
+    <div class="tab" data-f="bloodstrike">Blood Strike</div>
+    <div class="tab" data-f="codm">CODM</div>
+    <div class="tab" data-f="pubg">PUBG</div>
+  </div>
+  <div class="grid" id="tGrid"></div>
+</div></section>
+
+<section id="games"><div class="wrap">
+  <h2 class="title">Games, Modes &amp; <span class="glow-t">Banned Weapons</span></h2>
+  <p class="sub">Breaking a rule = disqualification. The AI flags banned weapons during analysis.</p>
+  <div class="games" id="gGrid"></div>
+</div></section>
+
+<section id="analyzer"><div class="wrap">
+  <h2 class="title">AI Match <span class="glow-t">Analyzer</span></h2>
+  <p class="sub">Submit the match results. The analyzer checks the rules, ranks teams and releases the prize from the vault to the winner.</p>
+  <div class="two">
+    <div class="panel">
+      <label>Tournament</label>
+      <select id="aTour"></select>
+      <div id="aRows"></div>
+      <button class="btn ghost" style="margin-top:8px" onclick="addRow()">+ Add team / player</button>
+      <label>Scoreboard screenshot (evidence)</label>
+      <input type="file" id="aShot" accept="image/*">
+      <button class="btn pink" style="margin-top:16px;width:100%" onclick="runAnalysis()">Run AI Analysis &amp; Pay Winner</button>
+      <p class="note">Scoring: 1 pt per kill + placement bonus (1st=10, 2nd=6, 3rd=3). Flagged banned weapons = disqualified.</p>
+    </div>
+    <div class="panel">
+      <b>Analysis log</b>
+      <div class="log" id="aLog" style="margin-top:10px">Waiting for match data…</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="vault"><div class="wrap">
+  <h2 class="title">Prize <span class="glow-t">Vault</span></h2>
+  <p class="sub">Every entry fee is held here until the AI confirms a winner.</p>
+  <div class="two">
+    <div class="panel">
+      <b>Held per tournament</b>
+      <table id="vTable" style="margin-top:10px"></table>
+    </div>
+    <div class="panel">
+      <b>Transactions</b>
+      <table id="txTable" style="margin-top:10px"></table>
+    </div>
+  </div>
+</div></section>
+
+<section id="leaders"><div class="wrap">
+  <h2 class="title"><span class="glow-t">Leaderboard</span></h2>
+  <p class="sub">Top winners across OUTSIDERS 9 tournaments.</p>
+  <div class="panel"><table id="lbTable"></table></div>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 OUTSIDERS 9 Esports · Play fair. Entry fees are non-refundable once a lobby starts.<br>
+  Game names and logos belong to their respective owners.</div>
+</footer>
+
+<!-- JOIN MODAL -->
+<div class="modal" id="joinModal"><div class="m-box">
+  <button class="x" onclick="closeJoin()">×</button>
+  <h3 id="jTitle">Join tournament</h3>
+  <p class="sub" id="jSub" style="margin-bottom:0"></p>
+
+  <label>Team / player name</label>
+  <input id="jName" placeholder="e.g. Nairobi Ghosts">
+  <label>In-game ID</label>
+  <input id="jId" placeholder="Your game ID">
+  <label>Entry fee (KES) — min 100</label>
+  <input id="jFee" type="number" min="100" step="50">
+
+  <label>Pay with</label>
+  <div class="pay" id="payGrid">
+    <div class="pm on" data-m="mpesa">M-Pesa<small>STK push</small></div>
+    <div class="pm" data-m="airtel">Airtel Money<small>Mobile wallet</small></div>
+    <div class="pm" data-m="telkom">Telkom T-Kash<small>Mobile wallet</small></div>
+    <div class="pm" data-m="card">Bank card<small>Visa / Mastercard</small></div>
+  </div>
+
+  <div id="mobBox">
+    <label>Phone number</label>
+    <input id="jPhone" placeholder="07XX XXX XXX" inputmode="tel">
+  </div>
+  <div id="cardBox" style="display:none">
+    <label>Card number</label>
+    <input id="jCard" placeholder="•••• •••• •••• ••••" inputmode="numeric" maxlength="19">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div><label>Expiry</label><input id="jExp" placeholder="MM/YY" maxlength="5"></div>
+      <div><label>CVV</label><input id="jCvv" placeholder="123" maxlength="4" inputmode="numeric"></div>
+    </div>
+  </div>
+
+  <div class="summary" id="jSum"></div>
+  <div class="err" id="jErr"></div>
+  <button class="btn" id="jPay" style="width:100%;margin-top:6px" onclick="pay()">Pay &amp; Join</button>
+  <p class="note">Your entry fee is held in the OUTSIDERS 9 vault and released to the winner after AI match analysis.</p>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================
+   CONFIG — replace these with your real backend endpoints.
+   This HTML file is a front-end demo: payments, vault and
+   AI analysis are SIMULATED in the browser (localStorage).
+   Real money movement must happen on a secure server.
+   ===================================================== */
+const CONFIG = {
+  PLATFORM_FEE: 0.10,
+  MIN_ENTRY: 100,
+  // M-Pesa Daraja STK push, Airtel Money, Telkom T-Kash, and a card gateway
+  // (Flutterwave / Paystack / Pesapal / DPO) are called from YOUR server.
+  API: {
+    mpesa:  "/api/pay/mpesa",
+    airtel: "/api/pay/airtel",
+    telkom: "/api/pay/telkom",
+    card:   "/api/pay/card",
+    analyze:"/api/match/analyze",
+    payout: "/api/payout"
+  },
+  LIVE_MODE: false   // set true once your backend is ready
+};
+
+/* Put your own logo files in an "assets" folder next to this file.
+   If a file is missing, a neon text thumbnail shows instead. */
+const GAMES = {
+  bloodstrike:{
+    name:"Blood Strike", logo:"assets/bloodstrike.png", grad:"linear-gradient(135deg,#3a0010,#ff3860 140%)", color:"#ff3860",
+    modes:["Big Head Mode","Squad Fight","Matchmaking","Hide & Seek","Snipers Mode"],
+    banned:["Shotguns"]
+  },
+  codm:{
+    name:"Call of Duty: Mobile", logo:"assets/codm.png", grad:"linear-gradient(135deg,#071a2b,#00f0ff 150%)", color:"#00f0ff",
+    modes:["Shipment 1v1","Shipment 2v2","Squad vs Squad","TDM Frontline"],
+    banned:["Striker","Man-O-War"]
+  },
+  pubg:{
+    name:"PUBG Mobile", logo:"assets/pubg.png", grad:"linear-gradient(135deg,#2a1b00,#ffb347 150%)", color:"#ffb347",
+    modes:["Custom Rooms"],
+    banned:[]
+  }
+};
+
+const SEED = [
+  {id:"t1",game:"bloodstrike",title:"Big Head Brawl",mode:"Big Head Mode",fee:100,slots:32,start:"Today 21:00",status:"LIVE"},
+  {id:"t2",game:"bloodstrike",title:"Squad Fight Night",mode:"Squad Fight",fee:200,slots:16,start:"Tomorrow 20:00",status:"OPEN"},
+  {id:"t3",game:"bloodstrike",title:"Hide & Seek Cup",mode:"Hide & Seek",fee:100,slots:24,start:"Wed 19:00",status:"OPEN"},
+  {id:"t4",game:"bloodstrike",title:"Snipers Only Clash",mode:"Snipers Mode",fee:300,slots:16,start:"Thu 20:30",status:"OPEN"},
+  {id:"t5",game:"bloodstrike",title:"Ranked Matchmaking Cup",mode:"Matchmaking",fee:150,slots:50,start:"Fri 18:00",status:"OPEN"},
+  {id:"t6",game:"codm",title:"Shipment 1v1 Duel",mode:"Shipment 1v1",fee:100,slots:32,start:"Today 20:00",status:"LIVE"},
+  {id:"t7",game:"codm",title:"Shipment 2v2 Rush",mode:"Shipment 2v2",fee:200,slots:16,start:"Tomorrow 19:00",status:"OPEN"},
+  {id:"t8",game:"codm",title:"Squad vs Squad Showdown",mode:"Squad vs Squad",fee:500,slots:8,start:"Sat 17:00",status:"OPEN"},
+  {id:"t9",game:"codm",title:"TDM Frontline League",mode:"TDM Frontline",fee:250,slots:12,start:"Sun 16:00",status:"OPEN"},
+  {id:"t10",game:"pubg",title:"PUBG Custom Room Royale",mode:"Custom Rooms",fee:200,slots:100,start:"Sat 20:00",status:"OPEN"},
+  {id:"t11",game:"pubg",title:"Midnight Custom Room",mode:"Custom Rooms",fee:100,slots:100,start:"Fri 23:00",status:"OPEN"}
+];
+
+/* ---------- state ---------- */
+const store = {
+  get(k,d){try{return JSON.parse(localStorage.getItem("os_"+k))??d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem("os_"+k,JSON.stringify(v))}catch(e){}}
+};
+let regs  = store.get("regs",[]);    // {tid,team,gid,fee,method,ref,ts}
+let txs   = store.get("txs",[]);     // {type,tid,amount,note,ts}
+let wins  = store.get("wins",[]);    // {team,amount,tid}
+let paid  = store.get("paid",{});    // tid -> true when payout done
+let curT=null, curM="mpesa", filter="all";
+
+const $=id=>document.getElementById(id);
+const KES=n=>"KES "+Math.round(n).toLocaleString();
+const T=id=>SEED.find(t=>t.id===id);
+const tRegs=id=>regs.filter(r=>r.tid===id);
+const tPool=id=>tRegs(id).reduce((s,r)=>s+r.fee,0);
+const prize=id=>tPool(id)*(1-CONFIG.PLATFORM_FEE);
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3200)}
+
+/* ---------- thumbnails ---------- */
+function thumb(g){
+  const G=GAMES[g];
+  return `<div class="thumb" style="--g:${G.grad}">
+    <img src="${G.logo}" alt="${G.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <div class="fallback" style="display:none;color:${G.color}">${G.name.toUpperCase()}</div>
+  </div>`;
+}
+
+/* ---------- tournaments ---------- */
+function renderTournaments(){
+  const list=SEED.filter(t=>filter==="all"||t.game===filter);
+  $("tGrid").innerHTML=list.map(t=>{
+    const G=GAMES[t.game], n=tRegs(t.id).length, pct=Math.min(100,n/t.slots*100);
+    const done=paid[t.id];
+    return `<div class="t-card">
+      <div style="position:relative">${thumb(t.game)}
+        <span class="badge ${t.status==="LIVE"?"live":""}">${done?"COMPLETED":t.status}</span></div>
+      <div class="t-body">
+        <h3>${t.title}</h3>
+        <small style="color:var(--mut)">${G.name} · ${t.start}</small>
+        <div class="meta">
+          <span class="chip">${t.mode}</span>
+          ${G.banned.length?`<span class="chip ban">🚫 ${G.banned.join(", ")}</span>`:`<span class="chip">No banned weapons</span>`}
+        </div>
+        <div class="row">
+          <div class="price"><b>${KES(t.fee)}</b><small>entry fee</small></div>
+          <div class="price" style="text-align:right"><b style="color:var(--pink)">${KES(prize(t.id))}</b><small>prize pool now</small></div>
+        </div>
+        <div class="bar"><i style="width:${pct}%"></i></div>
+        <div class="row"><small style="color:var(--mut)">${n}/${t.slots} joined</small>
+          <button class="btn" ${done?"disabled style='opacity:.4'":""} onclick="openJoin('${t.id}')">${done?"Finished":"Join"}</button></div>
+      </div></div>`;
+  }).join("");
+}
+$("tabs").onclick=e=>{
+  const t=e.target.closest(".tab"); if(!t)return;
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));
+  t.classList.add("on"); filter=t.dataset.f; renderTournaments();
+};
+
+/* ---------- games & rules ---------- */
+function renderGames(){
+  $("gGrid").innerHTML=Object.values(GAMES).map(G=>`
+    <div class="g-card">
+      <div class="thumb" style="--g:${G.grad};border-radius:12px;height:110px;margin-bottom:14px">
+        <img src="${G.logo}" alt="${G.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="fallback" style="display:none;color:${G.color}">${G.name.toUpperCase()}</div>
+      </div>
+      <h3>${G.name}</h3>
+      <b style="font-size:12px;color:var(--mut);letter-spacing:1px">PLAYABLE MODES</b>
+      <ul>${G.modes.map(m=>`<li>${m}</li>`).join("")}</ul>
+      ${G.banned.length?`<div class="ban-box">🚫 Banned weapons: <b>${G.banned.join(", ")}</b></div>`
+        :`<div class="ban-box" style="color:var(--lime);border-color:#9dff0066;background:#9dff001a">✔ Custom rooms only · host rules apply</div>`}
+    </div>`).join("");
+}
+
+/* ---------- join & pay ---------- */
+function openJoin(id){
+  curT=T(id); const G=GAMES[curT.game];
+  $("jTitle").textContent=curT.title;
+  $("jSub").textContent=G.name+" · "+curT.mode;
+  $("jFee").value=curT.fee; $("jErr").textContent="";
+  ["jName","jId","jPhone","jCard","jExp","jCvv"].forEach(i=>$(i).value="");
+  setMethod("mpesa"); sum(); $("joinModal").classList.add("open");
+}
+function closeJoin(){$("joinModal").classList.remove("open")}
+function setMethod(m){
+  curM=m;
+  document.querySelectorAll(".pm").forEach(p=>p.classList.toggle("on",p.dataset.m===m));
+  $("mobBox").style.display=m==="card"?"none":"block";
+  $("cardBox").style.display=m==="card"?"block":"none";
+  $("jPhone").placeholder=m==="airtel"?"073X / 010X XXX XXX":m==="telkom"?"077X XXX XXX":"07XX XXX XXX";
+}
+$("payGrid").onclick=e=>{const p=e.target.closest(".pm");if(p)setMethod(p.dataset.m)};
+function sum(){
+  const f=+$("jFee").value||0;
+  $("jSum").innerHTML=`Entry: <b>${KES(f)}</b> · Platform fee (10%): <b>${KES(f*CONFIG.PLATFORM_FEE)}</b><br>Added to prize pool: <b>${KES(f*(1-CONFIG.PLATFORM_FEE))}</b>`;
+}
+$("jFee").oninput=sum;
+$("jCard").oninput=e=>e.target.value=e.target.value.replace(/\D/g,"").replace(/(.{4})/g,"$1 ").trim();
+$("jExp").oninput=e=>{let v=e.target.value.replace(/\D/g,"");if(v.length>2)v=v.slice(0,2)+"/"+v.slice(2);e.target.value=v};
+
+function validPhone(p){return /^(?:\+?254|0)(7|1)\d{8}$/.test(p.replace(/\s/g,""))}
+function luhn(n){let s=0,alt=false;for(let i=n.length-1;i>=0;i--){let d=+n[i];if(alt){d*=2;if(d>9)d-=9}s+=d;alt=!alt}return s%10===0}
+
+async function pay(){
+  const name=$("jName").value.trim(), gid=$("jId").value.trim(), fee=+$("jFee").value;
+  const err=m=>{$("jErr").textContent=m;return false};
+  if(!name) return err("Enter your team or player name.");
+  if(!gid)  return err("Enter your in-game ID.");
+  if(!(fee>=CONFIG.MIN_ENTRY)) return err("Minimum entry fee is KES "+CONFIG.MIN_ENTRY+".");
+  if(tRegs(curT.id).some(r=>r.team.toLowerCase()===name.toLowerCase())) return err("That team name is already registered.");
+  if(curM!=="card"){ if(!validPhone($("jPhone").value)) return err("Enter a valid Kenyan phone number."); }
+  else{
+    const n=$("jCard").value.replace(/\s/g,"");
+    if(n.length<13||!luhn(n)) return err("Card number looks invalid.");
+    if(!/^(0[1-9]|1[0-2])\/\d{2}$/.test($("jExp").value)) return err("Expiry must be MM/YY.");
+    if(!/^\d{3,4}$/.test($("jCvv").value)) return err("Enter a valid CVV.");
+  }
+  $("jErr").textContent=""; const b=$("jPay"); b.disabled=true;
+  b.textContent=curM==="card"?"Processing card…":"Check your phone & enter PIN…";
+
+  try{
+    let ref;
+    if(CONFIG.LIVE_MODE){
+      // Send ONLY phone/amount (mobile money) to YOUR server. For cards use the
+      // gateway's hosted fields so card data never touches your own code.
+      const r=await fetch(CONFIG.API[curM],{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({tournament:curT.id,team:name,gameId:gid,amount:fee,phone:$("jPhone").value})});
+      const j=await r.json(); if(!j.success) throw new Error(j.message||"Payment failed");
+      ref=j.reference;
+    }else{
+      await new Promise(r=>setTimeout(r,1800));           // simulated wait
+      ref="DEMO"+Math.random().toString(36).slice(2,9).toUpperCase();
+    }
+    regs.push({tid:curT.id,team:name,gid,fee,method:curM,ref,ts:Date.now()});
+    txs.unshift({type:"in",tid:curT.id,amount:fee,note:`${name} via ${curM.toUpperCase()} (${ref})`,ts:Date.now()});
+    store.set("regs",regs); store.set("txs",txs);
+    closeJoin(); refreshAll();
+    toast("✔ Payment received. "+name+" is in! Ref "+ref);
+  }catch(e){ $("jErr").textContent=e.message; }
+  b.disabled=false; b.textContent="Pay & Join";
+}
+
+/* ---------- AI analyzer ---------- */
+function fillAnalyzerSelect(){
+  $("aTour").innerHTML=SEED.map(t=>`<option value="${t.id}">${t.title} — ${GAMES[t.game].name} (${tRegs(t.id).length} paid)</option>`).join("");
+  $("aTour").onchange=()=>{$("aRows").innerHTML="";prefillRows()};
+}
+function rowHTML(name=""){
+  return `<div class="analyzer-row">
+    <div><label>Team / player</label><input class="a-name" value="${name}"></div>
+    <div><label>Kills</label><input class="a-kills" type="number" min="0" value="0"></div>
+    <div><label>Place</label><input class="a-place" type="number" min="1" value="1"></div>
+    <label class="chk"><input type="checkbox" class="a-ban"> banned weapon</label>
+  </div>`;
+}
+function addRow(n=""){ $("aRows").insertAdjacentHTML("beforeend",rowHTML(n)) }
+function prefillRows(){
+  const r=tRegs($("aTour").value);
+  (r.length?r:[{team:""},{team:""}]).slice(0,8).forEach((x,i)=>{addRow(x.team);});
+  document.querySelectorAll(".a-place").forEach((p,i)=>p.value=i+1);
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function log(msg,c=""){const l=$("aLog");l.innerHTML+=`<div class="${c}">${msg}</div>`;l.scrollTop=l.scrollHeight}
+
+async function runAnalysis(){
+  const tid=$("aTour").value, t=T(tid), G=GAMES[t.game];
+  $("aLog").innerHTML="";
+  if(paid[tid]) return log("This tournament has already been paid out.","e");
+  const rows=[...document.querySelectorAll(".analyzer-row")].map(r=>({
+    team:r.querySelector(".a-name").value.trim(),
+    kills:+r.querySelector(".a-kills").value||0,
+    place:+r.querySelector(".a-place").value||99,
+    banned:r.querySelector(".a-ban").checked
+  })).filter(r=>r.team);
+  if(rows.length<2) return log("Need at least 2 teams/players to analyse.","e");
+  if(!tRegs(tid).length) return log("No paid entries for this tournament yet — nothing in the vault.","e");
+
+  log(`▶ Loading ${t.title} (${G.name} · ${t.mode})`,"g"); await sleep(600);
+  const shot=$("aShot").files[0];
+  log(shot?`📷 Evidence screenshot received: ${shot.name}`:"⚠ No screenshot attached — flagged for manual review","w"); await sleep(600);
+  log("🔎 Verifying all teams paid entry…"); await sleep(600);
+  const valid=[];
+  for(const r of rows){
+    const reg=tRegs(tid).find(x=>x.team.toLowerCase()===r.team.toLowerCase());
+    if(!reg){log(`✖ ${r.team}: no paid entry → removed`,"e");continue}
+    valid.push(r); log(`✔ ${r.team}: paid (${reg.method.toUpperCase()} · ${reg.ref})`);
+    await sleep(250);
+  }
+  log(`🚫 Checking banned weapons${G.banned.length?": "+G.banned.join(", "):" (none for this game)"}…`); await sleep(700);
+  const clean=[];
+  for(const r of valid){
+    if(r.banned && G.banned.length){log(`✖ ${r.team}: banned weapon detected → DISQUALIFIED`,"e")}
+    else clean.push(r);
+  }
+  if(!clean.length) return log("No eligible teams remain. Prize stays in the vault for review.","e");
+  log("🧮 Scoring matches…"); await sleep(700);
+  const bonus={1:10,2:6,3:3};
+  clean.forEach(r=>r.score=r.kills+(bonus[r.place]||0));
+  clean.sort((a,b)=>b.score-a.score||a.place-b.place);
+  clean.forEach((r,i)=>log(`${i+1}. ${r.team} — ${r.kills} kills, place ${r.place} → ${r.score} pts`));
+  await sleep(600);
+  if(clean[1]&&clean[0].score===clean[1].score&&clean[0].place===clean[1].place)
+    return log("⚠ Tie detected — needs admin decision. Prize held.","w");
+
+  const w=clean[0], amount=prize(tid);
+  log(`🏆 Winner: ${w.team}`,"g"); await sleep(500);
+  log(`💸 Releasing ${KES(amount)} from vault to ${w.team}…`,"g"); await sleep(900);
+  if(CONFIG.LIVE_MODE){
+    try{
+      const r=await fetch(CONFIG.API.payout,{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({tournament:tid,winner:w.team,amount})});
+      const j=await r.json(); if(!j.success) throw new Error(j.message);
+    }catch(e){return log("Payout failed: "+e.message,"e")}
+  }
+  const reg=tRegs(tid).find(x=>x.team.toLowerCase()===w.team.toLowerCase());
+  paid[tid]=true; wins.push({team:w.team,amount,tid});
+  txs.unshift({type:"out",tid,amount,note:`Prize to ${w.team} via ${reg.method.toUpperCase()}`,ts:Date.now()});
+  txs.unshift({type:"fee",tid,amount:tPool(tid)*CONFIG.PLATFORM_FEE,note:"Platform fee (10%)",ts:Date.now()});
+  store.set("paid",paid);store.set("wins",wins);store.set("txs",txs);
+  log(`✔ ${KES(amount)} sent to ${w.team}. Match closed.`,"g");
+  refreshAll(); toast("🏆 "+w.team+" won "+KES(amount));
+}
+
+/* ---------- vault / leaderboard ---------- */
+function renderVault(){
+  const held=SEED.filter(t=>!paid[t.id]&&tRegs(t.id).length);
+  $("vTable").innerHTML=`<tr><th>Tournament</th><th>Entries</th><th>Held</th></tr>`+
+    (held.map(t=>`<tr><td>${t.title}</td><td>${tRegs(t.id).length}</td><td style="color:var(--lime)">${KES(prize(t.id))}</td></tr>`).join("")
+      ||`<tr><td colspan="3" style="color:var(--mut)">Vault empty — join a tournament.</td></tr>`);
+  const col={in:"var(--lime)",out:"var(--pink)",fee:"var(--mut)"}, sign={in:"+",out:"−",fee:"•"};
+  $("txTable").innerHTML=`<tr><th>Details</th><th>Amount</th></tr>`+
+    (txs.slice(0,8).map(x=>`<tr><td>${x.note}</td><td style="color:${col[x.type]}">${sign[x.type]} ${KES(x.amount)}</td></tr>`).join("")
+      ||`<tr><td colspan="2" style="color:var(--mut)">No transactions yet.</td></tr>`);
+}
+function renderLB(){
+  const m={}; wins.forEach(w=>{m[w.team]=m[w.team]||{n:0,a:0};m[w.team].n++;m[w.team].a+=w.amount});
+  const arr=Object.entries(m).sort((a,b)=>b[1].a-a[1].a).slice(0,10);
+  $("lbTable").innerHTML=`<tr><th>#</th><th>Team</th><th>Wins</th><th>Earnings</th></tr>`+
+    (arr.map(([k,v],i)=>`<tr><td>${i+1}</td><td>${k}</td><td>${v.n}</td><td style="color:var(--lime)">${KES(v.a)}</td></tr>`).join("")
+      ||`<tr><td colspan="4" style="color:var(--mut)">No winners yet — be the first.</td></tr>`);
+}
+function renderStats(){
+  const held=SEED.filter(t=>!paid[t.id]).reduce((s,t)=>s+prize(t.id),0);
+  $("s1").textContent=regs.length; $("s2").textContent=KES(held);
+  $("s3").textContent=wins.length; $("vaultPill").textContent="Vault: "+KES(held);
+}
+function refreshAll(){renderTournaments();renderVault();renderLB();renderStats();fillAnalyzerSelect();$("aRows").innerHTML="";prefillRows()}
+
+renderGames(); refreshAll();
+</script>
+</body>
+</html>
